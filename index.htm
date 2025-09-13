@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Official Giveaway Entry</title>
+    <style>
+        :root {
+            --bg: #f7fafc;
+            --card: #fff;
+            --accent: #0066cc;
+            --muted: #666
+        }
+
+        body {
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+            margin: 0;
+            background: var(--bg);
+            color: #111
+        }
+
+        .container {
+            max-width: 760px;
+            margin: 36px auto;
+            padding: 24px
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 6px 18px rgba(20, 20, 40, 0.06)
+        }
+
+        h1 {
+            margin: 0 12px;
+            font-size: 30px
+        }
+
+        p.lead {
+            margin: 0 0 18px;
+            color: var(--muted)
+        }
+
+        label {
+            display: block;
+            margin: 12px 0 6px;
+            font-weight: 600
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="date"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            box-sizing: border-box;
+            font-size: 14px
+        }
+
+        .row {
+            display: flex;
+            gap: 12px
+        }
+
+        .col {
+            flex: 1
+        }
+
+        .small {
+            font-size: 13px;
+            color: var(--muted)
+        }
+
+        .devices {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px
+        }
+
+        .device-card {
+            flex: 1;
+            border: 1px solid #e6eef8;
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer
+        }
+
+        .device-card.selected {
+            border-color: var(--accent);
+            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.08)
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 16px;
+            border-radius: 8px;
+            border: 0;
+            background: var(--accent);
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        .muted-note {
+            font-size: 13px;
+            color: #444;
+            margin-top: 8px
+        }
+
+        .hidden {
+            display: none
+        }
+
+        .center {
+            text-align: center
+        }
+
+        .consent {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-top: 10px
+        }
+
+        .thankyou {
+            padding: 28px;
+            text-align: center
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="card" id="formCard">
+            <h1>
+                <p style="text-align: center;">Official Giveaway Entry </p>
+            </h1>
+            <p class="lead">Congratulations! You’ve been chosen. Please enter your details below to claim the prize. This form is for entry only — winners will be contacted directly. By entering, you consent to be contacted if you are selected. Read the privacy note below.</p>
+
+            <form id="entryForm" autocomplete="off" novalidate>
+                <label for="name">Full name</label>
+                <input id="name" name="name" type="text" placeholder="Jane Doe" required />
+
+                <div class="row">
+                    <div class="col">
+                        <label for="birthdate">Birthdate</label>
+                        <input id="birthdate" name="birthdate" type="date" required />
+                    </div>
+                    <div class="col">
+                        <label for="age">Age</label>
+                        <input id="age" name="age" type="number" min="13" placeholder="e.g. 28" required />
+                    </div>
+                </div>
+
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" placeholder="you@example.com" required />
+
+                <label for="address">Postal address</label>
+                <textarea id="address" name="address" rows="2" placeholder="Street, City, Region" required></textarea>
+
+                <label>Choose a preferred prize (optional)</label>
+                <div class="devices" role="radiogroup" aria-label="Choose device">
+                    <div class="device-card" data-device="iphone16">
+                        <input type="radio" name="device" value="iPhone 16" class="hidden-radio" />
+                        <strong>iPhone 16</strong>
+                        <div class="small">Colors: White, Black, Pink</div>
+                    </div>
+                    <div class="device-card" data-device="zflip5">
+                        <input type="radio" name="device" value="Samsung Galaxy Z Flip 5" class="hidden-radio" />
+                        <strong>Samsung Galaxy Z Flip 5</strong>
+                        <div class="small">Colors: Cream, Mint, Graphite</div>
+                    </div>
+                </div>
+
+                <!-- color dropdowns (shown depending on selection) -->
+                <div id="colorSelectors" class="hidden">
+                    <label for="colorChoice">Preferred color</label>
+                    <select id="colorChoice" name="colorChoice">
+                        <option value="">(choose a color)</option>
+                    </select>
+                </div>
+
+                <div class="consent">
+                    <input id="consent" name="consent" type="checkbox" />
+                    <label for="consent" class="small">I confirm this is my real information and I consent to be contacted if selected. (See privacy notice.)</label>
+                </div>
+
+                <p class="muted-note small">Privacy note: This example page is front-end only and does not submit data anywhere. If you run a real contest, provide a clear official rules page, store entries securely, limit data collection to what you need, and obtain explicit consent to contact winners.</p>
+
+                <div style="margin-top:12px;">
+                    <button type="submit" class="btn">Submit Entry</button>
+                    <button type="button" id="resetBtn" style="margin-left:8px" class="btn" aria-hidden="false">Reset</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="card hidden" id="statusCard" aria-live="polite">
+            <div class="thankyou">
+                <h2>Entry Received</h2>
+                <p class="small">Thank you. Our team will review your claim and contact you using the details you provided.</p>
+                <div style="margin-top:14px">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Safe client-side-only demo behavior. No data leaves the page.
+        const deviceCards = document.querySelectorAll('.device-card');
+        const colorSelectors = document.getElementById('colorSelectors');
+        const colorChoice = document.getElementById('colorChoice');
+        let selectedDevice = null;
+
+        const deviceColors = {
+            iphone16: ['White', 'Black', 'Pink'],
+            zflip5: ['Cream', 'Mint', 'Graphite']
+        };
+
+        deviceCards.forEach(card => {
+            card.addEventListener('click', () => {
+                deviceCards.forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                selectedDevice = card.dataset.device;
+                // update hidden radio for accessibility
+                const radio = card.querySelector('input[type=radio]');
+                if (radio) radio.checked = true;
+                // populate colors
+                populateColors(selectedDevice);
+            });
+        });
+
+        function populateColors(deviceKey) {
+            if (!deviceKey) {
+                colorSelectors.classList.add('hidden');
+                return;
+            }
+            const colors = deviceColors[deviceKey] || [];
+            colorChoice.innerHTML = '<option value="">(choose a color)</option>';
+            colors.forEach(c => {
+                const o = document.createElement('option');
+                o.value = c;
+                o.textContent = c;
+                colorChoice.appendChild(o);
+            });
+            colorSelectors.classList.remove('hidden');
+        }
+
+        // simple validation and simulated submission
+        const form = document.getElementById('entryForm');
+        const formCard = document.getElementById('formCard');
+        const statusCard = document.getElementById('statusCard');
+        const backBtn = document.getElementById('backBtn');
+        const resetBtn = document.getElementById('resetBtn');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // required fields check
+            const name = document.getElementById('name').value.trim();
+            const birth = document.getElementById('birthdate').value;
+            const age = document.getElementById('age').value;
+            const email = document.getElementById('email').value.trim();
+            const address = document.getElementById('address').value.trim();
+            const consent = document.getElementById('consent').checked;
+
+            if (!name || !birth || !age || !email || !address) {
+                alert('Please complete all required fields.');
+                return;
+            }
+            if (!consent) {
+                alert('Please confirm consent to be contacted if selected.');
+                return;
+            }
+
+            // If a device was chosen but no color selected, prompt
+            const deviceRadio = document.querySelector('input[name=device]:checked');
+            if (deviceRadio) {
+                const color = colorChoice.value;
+                if (!color) {
+                    alert('Please choose a preferred color for your selected device.');
+                    return;
+                }
+            }
+
+            // Simulate processing with a local delay
+            formCard.classList.add('hidden');
+            statusCard.classList.remove('hidden');
+
+            // Note: THIS demo does not send or store data.
+            // In a real implementation, submit securely via HTTPS to a server, store minimally, and comply with local law.
+        });
+
+        backBtn.addEventListener('click', () => {
+            statusCard.classList.add('hidden');
+            formCard.classList.remove('hidden');
+        });
+
+        resetBtn.addEventListener('click', () => {
+            form.reset();
+            deviceCards.forEach(c => c.classList.remove('selected'));
+            colorSelectors.classList.add('hidden');
+        });
+
+        // accessibility: allow keyboard to toggle device cards
+        deviceCards.forEach(card => {
+            card.setAttribute('tabindex', '0');
+            card.addEventListener('keydown', (ev) => {
+                if (ev.key === 'Enter' || ev.key === ' ') {
+                    ev.preventDefault();
+                    card.click();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
